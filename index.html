@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم رو الهادئ | مخصص ليكي وحدك</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plumDeep: '#160b1c',
+            plumVelvet: '#22112b',
+            plumSoft: '#2f173c',
+            blushRose: '#f4b6c2',
+            champagne: '#e8c98e',
+            pearl: '#fff6f8',
+          },
+          fontFamily: {
+            poetic: ['"Amiri"', 'serif'],
+            ui: ['"Cairo"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #160b1c;
+      --bg-velvet: #22112b;
+      --rose: #f4b6c2;
+      --gold: #e8c98e;
+      --pearl: #fff6f8;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at 80% 10%, #2f173c 0%, #160b1c 52%, #0e0613 100%);
+      color: var(--pearl);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient glowing orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.15); }
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glassmorphism cards */
+    .glass {
+      background: linear-gradient(145deg, rgba(34, 17, 43, 0.72), rgba(22, 11, 28, 0.86));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(232, 201, 142, 0.24);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 246, 248, 0.08);
+    }
+
+    .glass-hover {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(244, 182, 194, 0.55);
+      box-shadow: 0 28px 65px rgba(244, 182, 194, 0.14), 0 0 28px rgba(232, 201, 142, 0.16);
+    }
+
+    .gold-ring {
+      border-radius: 9999px;
+      padding: 6px;
+      background: linear-gradient(145deg, #e8c98e, #f4b6c2, #b89151, #e8c98e);
+      box-shadow: 0 0 50px rgba(232, 201, 142, 0.26), 0 0 25px rgba(244, 182, 194, 0.22);
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #e8c98e 0%, #fff6f8 45%, #f4b6c2 72%, #e8c98e 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6.5s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake { animation: gentleShake 0.45s ease; }
+
+    /* Flip Cards for 10 Qualities */
+    .flip-card {
+      perspective: 1100px;
+      height: 195px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, rgba(60, 26, 74, 0.92), rgba(22, 11, 28, 0.96));
+      border: 1px solid rgba(244, 182, 194, 0.5);
+    }
+
+    /* Visualizer bars */
+    .viz-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(to top, #f4b6c2, #e8c98e);
+      transition: height 0.2s ease;
+    }
+    .viz-playing .viz-bar { animation: bounceBar 1s ease-in-out infinite alternate; }
+    .viz-playing .viz-bar:nth-child(2) { animation-delay: 0.18s; }
+    .viz-playing .viz-bar:nth-child(3) { animation-delay: 0.36s; }
+    .viz-playing .viz-bar:nth-child(4) { animation-delay: 0.12s; }
+    @keyframes bounceBar {
+      0% { height: 5px; }
+      100% { height: 18px; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Confetti particles */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      font-size: 18px;
+      animation: flySparkle 1.6s ease-out forwards;
+    }
+    @keyframes flySparkle {
+      0% { transform: translate(0, 0) scale(0.7); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #160b1c; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #e8c98e, #f4b6c2); border-radius: 99px; }
+  </style>
+</head>
+<body class="font-ui text-pearl antialiased">
+
+  <!-- Ambient Background Orbs -->
+  <div class="orb w-80 h-80 bg-blushRose/30 -top-24 -right-24"></div>
+  <div class="orb w-96 h-96 bg-champagne/20 top-1/2 -left-28" style="animation-delay: -6s;"></div>
+  <div class="orb w-72 h-72 bg-blushRose/20 bottom-10 right-1/3" style="animation-delay: -11s;"></div>
+
+  <!-- Twinkling Stars & Drifting Rose Petals -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] hidden px-5 py-2.5 rounded-full glass border-champagne/40 text-champagne text-sm shadow-2xl"></div>
+
+  <!-- ==================== 1. CINEMATIC PASSWORD LOCK SCREEN ==================== -->
+  <div id="lock-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#120717]/95 backdrop-blur-2xl transition-all duration-1000">
+    <div id="lock-card" class="glass relative w-full max-w-md rounded-3xl p-7 sm:p-9 text-center overflow-hidden">
+      <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-champagne to-transparent"></div>
+
+      <!-- Circular Glowing Portrait -->
+      <div class="relative mx-auto mb-5 w-32 h-32">
+        <div class="gold-ring w-full h-full">
+          <div class="w-full h-full rounded-full overflow-hidden bg-plumVelvet flex items-center justify-center">
+            <img id="lock-hero-img" src="" alt="رو" class="w-full h-full object-cover object-top hidden" />
+            <div id="lock-hero-placeholder" class="flex flex-col items-center justify-center text-champagne">
+              <span class="text-4xl mb-1">🌹</span>
+              <span class="font-poetic text-xl font-bold">رو</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="openSettings()" title="تخصيص عالم رو" class="absolute -bottom-1 -left-1 w-9 h-9 rounded-full bg-plumSoft border border-champagne/50 text-champagne text-sm flex items-center justify-center hover:bg-champagne hover:text-plumDeep transition shadow-lg">
+          📷
+        </button>
+      </div>
+
+      <span class="inline-block px-4 py-1 mb-3 text-xs tracking-wide rounded-full border border-champagne/30 bg-champagne/10 text-champagne">
+        مساحة خاصة ومقفلة ليكي وحدك ✨
+      </span>
+
+      <h1 class="font-poetic text-4xl font-bold shimmer-text mb-2">عالم رو الهادئ</h1>
+      <p class="text-sm text-pearl/75 mb-6 leading-relaxed">
+        تلميح: يوم ما الدنيا نوّرت بيكي ✨
+      </p>
+
+      <form id="unlock-form" class="space-y-4">
+        <input
+          id="password-input"
+          type="text"
+          dir="ltr"
+          placeholder="8/11/2009"
+          autocomplete="off"
+          class="w-full px-5 py-3.5 rounded-2xl text-center text-lg tracking-widest bg-white/5 border border-champagne/30 text-pearl placeholder:text-pearl/35 focus:outline-none focus:border-blushRose focus:ring-2 focus:ring-blushRose/25 transition"
+        />
+        <p id="lock-error" class="text-xs text-rose-300 h-4 opacity-0 transition-opacity">
+          التاريخ مش مظبوط يا رو.. جربي تاني (8/11/2009) 💗
+        </p>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-2xl font-bold text-plumDeep bg-gradient-to-l from-champagne via-blushRose to-champagne hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-blushRose/25"
+        >
+          افتحي عالمك يا رو 🌹
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DISCREET FLOATING GEAR BUTTON ==================== -->
+  <button
+    onclick="openSettings()"
+    title="تخصيص عالم رو"
+    class="fixed top-4 left-4 z-40 glass px-3.5 py-2 rounded-full border-champagne/35 text-champagne text-xs sm:text-sm flex items-center gap-2 hover:bg-champagne/20 transition shadow-xl"
+  >
+    <span>⚙️</span>
+    <span class="hidden sm:inline">تخصيص عالم رو</span>
+  </button>
+
+  <!-- ==================== 3. MAIN EXPERIENCE ==================== -->
+  <main id="main-content" class="relative z-10 hidden opacity-0 transition-opacity duration-1000 pb-44">
+
+    <!-- Sticky Glass Navigation -->
+    <nav class="sticky top-3 z-30 mx-auto max-w-4xl px-4">
+      <div class="glass rounded-full px-5 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm overflow-x-auto">
+        <span class="font-poetic text-xl text-champagne whitespace-nowrap pl-2">عالم رو</span>
+        <div class="flex items-center gap-4 text-pearl/80 whitespace-nowrap">
+          <a href="#hero" class="hover:text-blushRose transition">البداية</a>
+          <a href="#soul-letter" class="hover:text-blushRose transition">رسالة لروحك</a>
+          <a href="#qualities" class="hover:text-blushRose transition">ليه مختلفة؟</a>
+          <a href="#open-when" class="hover:text-blushRose transition">افتحي لما...</a>
+          <a href="#gallery" class="hover:text-blushRose transition">المعرض</a>
+          <a href="#smile-capsule" class="hover:text-blushRose transition">ابتسامة</a>
+          <a href="#wish-note" class="hover:text-blushRose transition">أمنية</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="min-h-[88vh] flex items-center justify-center px-4 pt-12 pb-16">
+      <div class="max-w-5xl w-full grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 text-center md:text-right space-y-6 order-2 md:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blushRose/35 bg-blushRose/10 text-blushRose text-xs sm:text-sm">
+            <span>🌙</span>
+            <span>مساحة ناعمة ومصممة بهدوء ليكي وحدك يا ريم</span>
+          </div>
+
+          <h1 class="font-poetic text-4xl sm:text-6xl font-bold leading-snug shimmer-text">
+            أهلاً بيكي يا رو
+            <br />
+            في عالمك الهادئ
+          </h1>
+
+          <p class="font-poetic text-xl sm:text-2xl text-pearl/90 leading-relaxed max-w-2xl">
+            في ناس وجودهم يشبه هدوء الفجر؛ مريح، نقي، وبيغيّر مزاج اليوم من غير أي كلام كتير.
+            والمكان ده معمول عشان كل ما تحبي تفصلي شوية، تلاقي كلمة تطيب خاطرك وتفكرك إنك دايماً جميلة وغالية.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+            <a href="#soul-letter" class="px-7 py-3.5 rounded-2xl font-bold text-plumDeep bg-gradient-to-l from-champagne to-blushRose hover:brightness-110 transition shadow-lg shadow-blushRose/20">
+              اقري رسالتك ✨
+            </a>
+            <a href="#open-when" class="px-6 py-3.5 rounded-2xl font-medium glass border-champagne/35 hover:border-blushRose text-champagne transition">
+              افتحي لما... 💌
+            </a>
+          </div>
+        </div>
+
+        <!-- Glowing Hero Portrait -->
+        <div class="md:col-span-5 flex justify-center order-1 md:order-2">
+          <div class="relative w-72 sm:w-80">
+            <div class="gold-ring aspect-[3/4]">
+              <div class="w-full h-full rounded-full overflow-hidden bg-plumVelvet flex items-center justify-center relative">
+                <img id="main-hero-img" src="" alt="رو" class="w-full h-full object-cover object-top hidden hover:scale-105 transition duration-700" />
+                <div id="main-hero-placeholder" class="flex flex-col items-center justify-center text-center p-6 space-y-3">
+                  <span class="text-6xl">🌹</span>
+                  <p class="font-poetic text-3xl text-champagne">رو</p>
+                  <button onclick="openSettings()" class="text-xs px-4 py-2 rounded-full bg-blushRose/15 border border-blushRose/40 text-blushRose hover:bg-blushRose/25 transition">
+                    اضغطي لإضافة صورتك
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="glass absolute -bottom-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full whitespace-nowrap text-xs sm:text-sm text-champagne border-champagne/40 shadow-xl">
+              ✨ حضور راقي وضحكة تريح القلب ✨
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: رسالة لروحك -->
+    <section id="soul-letter" class="max-w-4xl mx-auto px-4 py-20 reveal">
+      <div class="glass relative rounded-3xl p-8 sm:p-14 border-champagne/30 overflow-hidden">
+        <!-- Gold Wax Seal -->
+        <div class="mx-auto mb-6 w-16 h-16 rounded-full bg-gradient-to-tr from-champagne via-[#f7e2b3] to-champagne text-plumDeep flex items-center justify-center text-2xl shadow-lg shadow-champagne/30 border-2 border-plumDeep/40">
+          ♛
+        </div>
+        <h2 class="font-poetic text-4xl sm:text-5xl font-bold shimmer-text text-center mb-8">رسالة لروحك</h2>
+        <div class="font-poetic text-xl sm:text-2xl text-pearl/90 leading-loose space-y-6 text-center max-w-3xl mx-auto">
+          <p>
+            عزيزتي رو،
+            يمكن مش كل يوم بنقول للناس الجميلة قد إيه وجودهم بيفرق، بس الحقيقة إن في أشخاص وجودهم لوحده بيكون طاقة نور وهدوء لأي مكان يدخلوه.. وإنتِ منهم بجد.
+          </p>
+          <p>
+            لو عدّى عليكي يوم طويل، أو حسيتي إن الدنيا زحمة شوية، افتكري إن طيبتك وبساطتك وضحكتك الصافية حاجات نادرة جداً، ومش أي حد يملك الرقة دي ولا الهدوء ده.
+          </p>
+          <p>
+            أتمنالك دايماً أيام تشبه قلبك الأبيض؛ أيام خفيفة، مليانة جبر خاطر، راحة بال، وضحكات طالعة من قلبك من غير أي هم أو قلق.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: ليه رو مختلفة؟ (10 Flip Cards) -->
+    <section id="qualities" class="max-w-6xl mx-auto px-4 py-20 reveal">
+      <div class="text-center mb-14 space-y-3">
+        <span class="text-xs tracking-widest text-blushRose">اضغطي على كل بطاقة لتكتشفي السر</span>
+        <h2 class="font-poetic text-4xl sm:text-5xl font-bold shimmer-text">ليه رو مختلفة؟</h2>
+      </div>
+      <div id="qualities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"></div>
+    </section>
+
+    <!-- SECTION: افتحي لما... (5 Envelopes) -->
+    <section id="open-when" class="max-w-6xl mx-auto px-4 py-20 reveal">
+      <div class="text-center mb-14 space-y-3">
+        <span class="text-xs tracking-widest text-champagne">رسائل طمأنينة وقت ما تحتاجيها</span>
+        <h2 class="font-poetic text-4xl sm:text-5xl font-bold shimmer-text">افتحي لما...</h2>
+      </div>
+      <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- SECTION: معرض لحظاتك الحلوة -->
+    <section id="gallery" class="max-w-6xl mx-auto px-4 py-20 reveal">
+      <div class="text-center mb-14 space-y-3">
+        <span class="text-xs tracking-widest text-champagne/90">ذكريات وجمال هادئ</span>
+        <h2 class="font-poetic text-4xl sm:text-5xl font-bold shimmer-text">معرض لحظاتك الحلوة</h2>
+        <p class="text-pearl/70 max-w-xl mx-auto text-sm">
+          أضيفي صورك من زر <strong class="text-champagne">⚙️ تخصيص عالم رو</strong> وهتتحفظ هنا تلقائي للأبد.
+        </p>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </section>
+
+    <!-- SECTION: كبسولة ابتسامة لرو -->
+    <section id="smile-capsule" class="max-w-3xl mx-auto px-4 py-20 reveal">
+      <div class="glass rounded-3xl p-8 sm:p-12 text-center">
+        <span class="inline-block px-4 py-1 mb-4 rounded-full text-xs bg-champagne/15 text-champagne border border-champagne/30">
+          جرعة هدوء وفرحة
+        </span>
+        <h2 class="font-poetic text-3xl sm:text-4xl font-bold shimmer-text mb-6">كبسولة ابتسامة لرو</h2>
+        <div class="min-h-[110px] flex items-center justify-center rounded-2xl bg-black/25 border border-blushRose/20 p-6 mb-7">
+          <p id="smile-text" class="font-poetic text-xl sm:text-2xl text-pearl leading-relaxed transition-opacity duration-300">
+            اضغطي على الزرار وخدي كلمة حلوة تطيب خاطرك دلوقتي 💗
+          </p>
+        </div>
+        <button id="smile-btn" class="px-8 py-3.5 rounded-2xl font-bold text-plumDeep bg-gradient-to-l from-champagne via-blushRose to-champagne hover:brightness-110 active:scale-95 transition shadow-lg shadow-blushRose/25">
+          افتحي كبسولة ابتسامة ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION: أمنية ليكي (Private Keepsake Note) -->
+    <section id="wish-note" class="max-w-3xl mx-auto px-4 py-20 reveal">
+      <div class="glass rounded-3xl p-8 sm:p-10 space-y-6 border-champagne/30">
+        <div class="text-center space-y-2">
+          <span class="text-xs text-blushRose">دفتر خاص محفوظ على جهازك فقط</span>
+          <h2 class="font-poetic text-3xl sm:text-4xl font-bold shimmer-text">أمنية ليكي</h2>
+          <p class="text-xs sm:text-sm text-pearl/65">اكتبي أي أمنية أو فكرة حلوة في بالك النهاردة واحفظيها لنفسك.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <textarea id="wish-input" rows="2" placeholder="اكتبي أمنيتك أو شعورك النهاردة..." class="flex-1 rounded-2xl px-4 py-3 bg-white/5 border border-champagne/25 text-pearl placeholder:text-pearl/35 focus:outline-none focus:border-blushRose resize-none"></textarea>
+          <button id="save-wish-btn" class="px-6 py-3 rounded-2xl font-bold text-plumDeep bg-gradient-to-l from-champagne to-blushRose hover:brightness-110 transition shrink-0">
+            احفظي الأمنية 🤍
+          </button>
+        </div>
+        <ul id="wishes-list" class="space-y-3 pt-2"></ul>
+      </div>
+    </section>
+
+    <!-- Optional YouTube Background Embed -->
+    <div id="yt-embed-box" class="max-w-lg mx-auto px-4 pb-10 hidden">
+      <div class="glass rounded-3xl p-4 border-champagne/30">
+        <p class="text-xs text-champagne mb-2 text-center">🎵 موسيقى مضافة من يوتيوب</p>
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black">
+          <iframe id="yt-iframe" class="w-full h-full" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emotional Closing Footer -->
+    <footer class="text-center px-4 pt-8 pb-10 space-y-2">
+      <p class="font-poetic text-2xl text-champagne">يا رب دايماً أيامك هادية، وقلبك مرتاح، وضحكتك ما تفارقك أبداً.</p>
+      <p class="text-xs text-pearl/50">معمول بكل تقدير وذوق • مخصص لـ رو (ريم) — 8/11/2009</p>
+    </footer>
+  </main>
+
+  <!-- ==================== 4. FLOATING GLASSMORPHIC MUSIC PLAYER ==================== -->
+  <div id="music-player" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-[410px] z-40 hidden">
+    <div class="glass rounded-full px-4 py-2.5 border-champagne/40 shadow-2xl flex items-center gap-3">
+      <button id="play-btn" class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center bg-gradient-to-tr from-champagne to-blushRose text-plumDeep font-bold hover:scale-105 transition shadow">
+        ▶
+      </button>
+
+      <div id="visualizer" class="flex items-end gap-[3px] h-5 shrink-0">
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+        <span class="viz-bar"></span>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <p id="track-title" class="text-xs font-bold text-champagne truncate">يا غزال يا غزال (اضغط لرفع MP3 أو شغّل الهادئ)</p>
+        <p id="track-subtitle" class="text-[10px] text-pearl/60 truncate">موسيقى مدمجة جاهزة • لحن ١: همس القمر</p>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="prev-btn" title="السابق" class="w-7 h-7 rounded-full hover:bg-white/10 text-pearl/80 text-xs flex items-center justify-center">⏮</button>
+        <button id="next-btn" title="التالي" class="w-7 h-7 rounded-full hover:bg-white/10 text-pearl/80 text-xs flex items-center justify-center">⏭</button>
+        <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.6" title="الصوت" class="w-12 accent-blushRose cursor-pointer hidden sm:block" />
+      </div>
+    </div>
+    <audio id="audio-el" class="hidden"></audio>
+  </div>
+
+  <!-- ==================== 5. PERSISTENT MEDIA SETTINGS PANEL (IndexedDB) ==================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass relative max-w-2xl w-full rounded-3xl p-6 sm:p-8 border-champagne/40 shadow-2xl max-h-[88vh] overflow-y-auto space-y-6">
+      <button onclick="closeSettings()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-blushRose/25 text-pearl flex items-center justify-center">✕</button>
+      <div class="text-center">
+        <h3 class="font-poetic text-3xl font-bold shimmer-text">تخصيص عالم رو</h3>
+        <p class="text-xs text-pearl/65 mt-1">كل الصور والأغاني بتتحفظ تلقائي في المتصفح (IndexedDB) وتفضل موجودة دايماً.</p>
+      </div>
+
+      <!-- Hero Photo -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-champagne/20 space-y-2">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="font-bold text-champagne text-sm">1. صورة الواجهة الرئيسية (شاشة القفل + البداية + المعرض)</h4>
+          <label class="cursor-pointer px-4 py-1.5 rounded-xl bg-blushRose/20 border border-blushRose/40 text-blushRose text-xs hover:bg-blushRose/30">
+            رفع صورة الواجهة
+            <input id="hero-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <p id="hero-status" class="text-xs text-pearl/55">يمكنك اختيار الصورة المتكررة لتظهر في كل مكان.</p>
+      </div>
+
+      <!-- Gallery Photos -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-champagne/20 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="font-bold text-champagne text-sm">2. صور معرض لحظاتك الحلوة</h4>
+          <label class="cursor-pointer px-4 py-1.5 rounded-xl bg-blushRose/20 border border-blushRose/40 text-blushRose text-xs hover:bg-blushRose/30">
+            + إضافة صور متعددة
+            <input id="gallery-file-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+        <div id="settings-gallery-thumbs" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- MP3 Songs -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-champagne/20 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="font-bold text-champagne text-sm">3. الأغاني MP3 (مثل: يا غزال يا غزال)</h4>
+          <label class="cursor-pointer px-4 py-1.5 rounded-xl bg-champagne/20 border border-champagne/40 text-champagne text-xs hover:bg-champagne/30">
+            + رفع أغاني MP3
+            <input id="mp3-file-input" type="file" accept="audio/*" multiple class="hidden" />
+          </label>
+        </div>
+        <ul id="settings-tracks-list" class="space-y-2 text-xs"></ul>
+      </div>
+
+      <!-- YouTube Link -->
+      <div class="p-4 rounded-2xl bg-white/5 border border-champagne/20 space-y-2">
+        <h4 class="font-bold text-champagne text-sm">4. رابط يوتيوب اختياري للموسيقى</h4>
+        <div class="flex gap-2">
+          <input id="yt-input" type="text" dir="ltr" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-4 py-2 rounded-xl bg-black/30 border border-champagne/25 text-xs text-pearl focus:outline-none focus:border-blushRose" />
+          <button id="save-yt-btn" class="px-4 py-2 rounded-xl bg-champagne text-plumDeep text-xs font-bold hover:brightness-110">حفظ</button>
+        </div>
+      </div>
+
+      <!-- Lock & Reset Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <button id="relock-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-pearl text-xs">🔒 قفل الشاشة تاني</button>
+        <button id="reset-media-btn" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 text-xs">مسح كل الوسائط المحفوظة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. LETTER MODAL ==================== -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass relative max-w-xl w-full rounded-3xl p-7 sm:p-10 border-champagne/40 shadow-2xl max-h-[85vh] overflow-y-auto text-center">
+      <button onclick="closeLetter()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-blushRose/25 text-pearl flex items-center justify-center">✕</button>
+      <div id="letter-icon" class="text-4xl mb-3">💌</div>
+      <h3 id="letter-title" class="font-poetic text-2xl sm:text-3xl font-bold shimmer-text mb-5"></h3>
+      <p id="letter-body" class="font-poetic text-lg sm:text-xl text-pearl/90 leading-loose whitespace-pre-line"></p>
+      <button onclick="closeLetter()" class="mt-7 px-6 py-2.5 rounded-xl bg-blushRose/20 border border-blushRose/40 text-blushRose hover:bg-blushRose/30 text-sm">
+        قرأتها وطمّنت قلبي 🤍
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 7. LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/92 backdrop-blur-lg">
+    <button onclick="closeLightbox()" class="fixed top-5 left-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-pearl text-xl flex items-center justify-center">✕</button>
+    <div class="max-w-3xl w-full text-center space-y-4">
+      <img id="lightbox-img" src="" alt="رو" class="max-h-[75vh] mx-auto rounded-2xl border border-champagne/40 shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="font-poetic text-xl text-champagne"></p>
+    </div>
+  </div>
+
+  <script>
+    // ==================== IndexedDB HELPER ====================
+    const DB_NAME = "RoWorldLuxuryDB";
+    let db = null;
+
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains("hero")) d.createObjectStore("hero");
+          if (!d.objectStoreNames.contains("gallery")) d.createObjectStore("gallery", { keyPath: "id", autoIncrement: true });
+          if (!d.objectStoreNames.contains("tracks")) d.createObjectStore("tracks", { keyPath: "id", autoIncrement: true });
+          if (!d.objectStoreNames.contains("meta")) d.createObjectStore("meta");
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = reject;
+      });
+    }
+
+    const dbPut = (store, val, key) => new Promise((res, rej) => {
+      const tx = db.transaction(store, "readwrite");
+      const req = key !== undefined ? tx.objectStore(store).put(val, key) : tx.objectStore(store).put(val);
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+    const dbGet = (store, key) => new Promise((res) => {
+      const req = db.transaction(store, "readonly").objectStore(store).get(key);
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => res(null);
+    });
+    const dbAll = (store) => new Promise((res) => {
+      const req = db.transaction(store, "readonly").objectStore(store).getAll();
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => res([]);
+    });
+    const dbDel = (store, key) => new Promise((res) => {
+      const tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).delete(key);
+      tx.oncomplete = res;
+    });
+    const dbClearAll = () => Promise.all(["hero", "gallery", "tracks", "meta"].map(s => new Promise((res) => {
+      const tx = db.transaction(s, "readwrite");
+      tx.objectStore(s).clear();
+      tx.oncomplete = res;
+    })));
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    // ==================== CONTENT DATA ====================
+    const qualities = [
+      { title: "ضحكتك", text: "بتطيب الخاطر وتغير مود اليوم في ثانية واحدة." },
+      { title: "هدوءك", text: "حضورك فيه سكينة تخلي المكان أهدى وأجمل." },
+      { title: "طيبة قلبك", text: "قلبك أبيض ونقي وده سر غلاوتك الحقيقي." },
+      { title: "عيونك", text: "فيها براءة وصدق يطمن اللي قدامك." },
+      { title: "بساطتك", text: "شياكتك الحقيقية في إنك على طبيعتك." },
+      { title: "ذوقك", text: "كل تفاصيلك دايماً راقية وليها طابع خاص." },
+      { title: "رقتك", text: "أسلوبك الهادي يفرق عن أي حد تاني." },
+      { title: "قوتك الناعمة", text: "بتعدّي الأيام الصعبة بابتسامة وصبر جميل." },
+      { title: "وجودك", text: "بيفكر الواحد إن لسه في الدنيا خير وناس حلوة." },
+      { title: "روحك", text: "خفيفة وجميلة وتتحب من غير أي مجهود." }
+    ];
+
+    const envelopes = [
+      { icon: "🌧️", label: "لما تكوني مضايقة", body: "خدي نفس عميق يا رو..\nمفيش حاجة في الدنيا تستاهل تطفي نور قلبك أو تعكر مزاجك. اللحظة الصعبة بتعدي، وبكره أكيد أهدى وأجمل بإذن الله." },
+      { icon: "🌿", label: "لما تحسي بتعب", body: "مسموحلك ترتاحي وتفصلي شوية من غير أي ضغط.\nاشربي حاجة دافية، شغّلي موسيقى هادية هنا، وخليكي حنينة على نفسك زي ما إنتِ حنينة مع الكل." },
+      { icon: "✨", label: "لما تحتاجي تبتسمي", body: "افتكري إن ابتسامتك نعمة وبتفرّح اللي حواليكي من غير ما تحسي.\nابتسمي دلوقتي.. الدنيا بتحلو بجد لما تبتسمي يا رو." },
+      { icon: "🌙", label: "قبل ما تنامي", body: "اليوم خلص بكل تفاصيله، وإنتِ عملتي اللي عليكي.\nسيبي أي قلق لبكره، ونامي وإنتِ مطمئنة إن الجاي أحلى. أحلام هادية تشبه رقة قلبك." },
+      { icon: "🎉", label: "لما تحبي تفرحي", body: "إنتِ تستاهلي كل فرحة وكل نجاح وكل جبر خاطر في الدنيا.\nافرحي بنجاحك الصغير قبل الكبير، وخليكي دايماً فخورة بنفسك وبروحك الجميلة." }
+    ];
+
+    const smiles = [
+      "إنتِ أجمل مما تتخيلي وأرقى مما الكلام يصفه يا رو. 🌸",
+      "ربنا دايماً يجبر بخاطرك ويسعد قلبك الطيب. 🤍",
+      "ضحكتك بتخلي الدنيا مكان أهدى وألطف بكتير. ✨",
+      "وجودك إضافة حلوة ونعمة تستاهل الشكر دايماً. 🌹",
+      "خليكي واثقة إن أيامك الجاية فيها خير كتير ليكي. 🌙",
+      "قلبك الأبيض أغلى وأجمل حاجة فيكي يا ريم. 👑"
+    ];
+
+    // ==================== RENDER STATIC CARDS ====================
+    const qGrid = document.getElementById("qualities-grid");
+    qualities.forEach((q, i) => {
+      const card = document.createElement("div");
+      card.className = "flip-card";
+      card.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-front glass border-champagne/25">
+            <span class="text-xs text-blushRose mb-2">#${i + 1}</span>
+            <h3 class="font-poetic text-2xl font-bold text-champagne">${q.title}</h3>
+            <span class="text-[11px] text-pearl/45 mt-2">اضغطي للقلب</span>
+          </div>
+          <div class="flip-back">
+            <p class="font-poetic text-lg text-pearl leading-relaxed">${q.text}</p>
+          </div>
+        </div>
+      `;
+      card.onclick = () => card.classList.toggle("flipped");
+      qGrid.appendChild(card);
+    });
+
+    const eGrid = document.getElementById("envelopes-grid");
+    envelopes.forEach((env) => {
+      const btn = document.createElement("button");
+      btn.className = "glass glass-hover rounded-3xl p-7 text-center flex flex-col items-center gap-3 border-blushRose/25";
+      btn.innerHTML = `
+        <span class="text-4xl">${env.icon}</span>
+        <span class="font-poetic text-2xl text-champagne font-bold">${env.label}</span>
+        <span class="text-xs text-pearl/55">اضغطي لفتح الرسالة</span>
+      `;
+      btn.onclick = () => {
+        document.getElementById("letter-icon").textContent = env.icon;
+        document.getElementById("letter-title").textContent = env.label;
+        document.getElementById("letter-body").textContent = env.body;
+        const m = document.getElementById("letter-modal");
+        m.classList.remove("hidden"); m.classList.add("flex");
+      };
+      eGrid.appendChild(btn);
+    });
+
+    // ==================== HERO & GALLERY UI ====================
+    async function renderMedia() {
+      const hero = await dbGet("hero", "main");
+      const lockImg = document.getElementById("lock-hero-img");
+      const lockPh = document.getElementById("lock-hero-placeholder");
+      const mainImg = document.getElementById("main-hero-img");
+      const mainPh = document.getElementById("main-hero-placeholder");
+      const status = document.getElementById("hero-status");
+
+      if (hero) {
+        lockImg.src = hero; mainImg.src = hero;
+        lockImg.classList.remove("hidden"); lockPh.classList.add("hidden");
+        mainImg.classList.remove("hidden"); mainPh.classList.add("hidden");
+        status.innerHTML = `<span class="text-emerald-300">✔ صورة الواجهة محفوظة وتظهر في شاشة القفل، البداية، والمعرض.</span>`;
+      } else {
+        lockImg.classList.add("hidden"); lockPh.classList.remove("hidden");
+        mainImg.classList.add("hidden"); mainPh.classList.remove("hidden");
+        status.textContent = "يمكنك اختيار الصورة المتكررة لتظهر في كل مكان.";
+      }
+
+      const galleryItems = await dbAll("gallery");
+      const grid = document.getElementById("gallery-grid");
+      const thumbs = document.getElementById("settings-gallery-thumbs");
+      grid.innerHTML = ""; thumbs.innerHTML = "";
+
+      const combined = [];
+      if (hero) combined.push({ data: hero, caption: "طلتك الرئيسية في عالم رو ✨", isHero: true });
+      galleryItems.forEach((g) => combined.push(g));
+
+      if (combined.length === 0) {
+        ["🌹 لحظة هدوء", "✨ ضحكة صافية", "🌙 سكينة ليل"].forEach((t) => {
+          const d = document.createElement("div");
+          d.className = "glass glass-hover rounded-3xl p-8 text-center flex flex-col items-center justify-center min-h-[240px] border-blushRose/20";
+          d.innerHTML = `<span class="font-poetic text-2xl text-champagne">${t}</span><p class="text-xs text-pearl/50 mt-2">أضيفي صورك من الإعدادات</p>`;
+          grid.appendChild(d);
+        });
+      } else {
+        combined.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "glass glass-hover rounded-3xl overflow-hidden cursor-pointer group";
+          card.innerHTML = `
+            <div class="relative aspect-[3/4] overflow-hidden bg-plumVelvet">
+              <img src="${item.data}" alt="رو" class="w-full h-full object-cover object-top transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#160b1c]/85 via-transparent to-transparent"></div>
+              <p class="absolute bottom-4 right-4 left-4 font-poetic text-lg text-pearl/95">${item.caption || "لحظة جميلة من عالم رو ✨"}</p>
+            </div>
+          `;
+          card.onclick = () => {
+            document.getElementById("lightbox-img").src = item.data;
+            document.getElementById("lightbox-caption").textContent = item.caption || `لحظة #${idx + 1}`;
+            const m = document.getElementById("lightbox-modal");
+            m.classList.remove("hidden"); m.classList.add("flex");
+          };
+          grid.appendChild(card);
+        });
+      }
+
+      galleryItems.forEach((item) => {
+        const th = document.createElement("div");
+        th.className = "relative rounded-xl overflow-hidden aspect-square border border-champagne/30";
+        th.innerHTML = `
+          <img src="${item.data}" class="w-full h-full object-cover" />
+          <button title="حذف" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-black/75 text-rose-300 text-xs flex items-center justify-center">✕</button>
+        `;
+        th.querySelector("button").onclick = async () => { await dbDel("gallery", item.id); renderMedia(); toast("تم حذف الصورة"); };
+        thumbs.appendChild(th);
+      });
+    }
+
+    // ==================== AUDIO PLAYER (2 Web Audio Ambients + IndexedDB MP3s) ====================
+    let mp3Tracks = [];
+    let currentIdx = 0; // index across mp3Tracks (if any) or 0..1 for built-in ambients
+    let playing = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    const audioEl = document.getElementById("audio-el");
+    const playBtn = document.getElementById("play-btn");
+    const viz = document.getElementById("visualizer");
+    const titleEl = document.getElementById("track-title");
+    const subEl = document.getElementById("track-subtitle");
+    const volSlider = document.getElementById("vol-slider");
+
+    audioEl.volume = parseFloat(volSlider.value);
+    volSlider.oninput = () => { audioEl.volume = parseFloat(volSlider.value); };
+
+    const builtInMelodies = [
+      { name: "لحن ١: همس القمر (هادئ)", notes: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], tempo: 2100 },
+      { name: "لحن ٢: دفء المساء (ناعم)", notes: [220.00, 261.63, 329.63, 392.00, 329.63, 293.66], tempo: 2400 }
+    ];
+
+    function playNote(freq, dur = 2.6) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      const v = Math.max(0.005, parseFloat(volSlider.value) * 0.085);
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(v, audioCtx.currentTime + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur + 0.1);
+    }
+
+    function playChime() {
+      try {
+        [523.25, 659.25, 783.99].forEach((f, i) => setTimeout(() => playNote(f, 1.4), i * 130));
+      } catch (e) {}
+    }
+
+    function startBuiltIn(idx) {
+      clearInterval(synthTimer);
+      audioEl.pause();
+      const m = builtInMelodies[idx % builtInMelodies.length];
+      let step = 0;
+      titleEl.textContent = "يا غزال يا غزال (اضغط لرفع MP3 أو شغّل الهادئ)";
+      subEl.textContent = m.name;
+      playNote(m.notes[0]);
+      synthTimer = setInterval(() => {
+        step = (step + 1) % m.notes.length;
+        playNote(m.notes[step]);
+      }, m.tempo);
+    }
+
+    function stopAudio() {
+      clearInterval(synthTimer);
+      audioEl.pause();
+      playing = false;
+      playBtn.textContent = "▶";
+      viz.classList.remove("viz-playing");
+    }
+
+    function playCurrent() {
+      playing = true;
+      playBtn.textContent = "⏸";
+      viz.classList.add("viz-playing");
+      if (mp3Tracks.length > 0) {
+        clearInterval(synthTimer);
+        currentIdx = (currentIdx + mp3Tracks.length) % mp3Tracks.length;
+        const tr = mp3Tracks[currentIdx];
+        audioEl.src = URL.createObjectURL(tr.blob);
+        titleEl.textContent = tr.name;
+        subEl.textContent = `أغنية ${currentIdx + 1} من ${mp3Tracks.length}`;
+        audioEl.play().catch(() => {});
+      } else {
+        startBuiltIn(currentIdx);
+      }
+    }
+
+    playBtn.onclick = () => (playing ? stopAudio() : playCurrent());
+    document.getElementById("next-btn").onclick = () => { currentIdx++; if (playing) playCurrent(); };
+    document.getElementById("prev-btn").onclick = () => { currentIdx--; if (playing) playCurrent(); };
+    audioEl.addEventListener("ended", () => { currentIdx++; playCurrent(); });
+
+    async function renderTracks() {
+      mp3Tracks = await dbAll("tracks");
+      const list = document.getElementById("settings-tracks-list");
+      list.innerHTML = "";
+      if (mp3Tracks.length === 0) {
+        list.innerHTML = `<li class="text-pearl/50">لا توجد أغاني مرفوعة بعد. تعمل الألحان الهادئة المدمجة تلقائياً.</li>`;
+      } else {
+        mp3Tracks.forEach((tr) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center gap-2 p-2 rounded-xl bg-black/25 border border-champagne/15";
+          li.innerHTML = `
+            <input type="text" value="${tr.name}" class="flex-1 bg-transparent text-pearl focus:outline-none focus:text-champagne text-xs" />
+            <button class="text-champagne/80 hover:text-champagne px-1.5" title="حفظ الاسم">💾</button>
+            <button class="text-rose-300 hover:text-rose-200 px-1.5" title="حذف">✕</button>
+          `;
+          const inp = li.querySelector("input");
+          li.querySelectorAll("button")[0].onclick = async () => {
+            await dbPut("tracks", { ...tr, name: inp.value.trim() || tr.name });
+            toast("تم تحديث اسم الأغنية");
+            renderTracks();
+          };
+          li.querySelectorAll("button")[1].onclick = async () => {
+            await dbDel("tracks", tr.id);
+            renderTracks();
+            toast("تم حذف الأغنية");
+          };
+          list.appendChild(li);
+        });
+      }
+    }
+
+    // ==================== UPLOADS ====================
+    document.getElementById("hero-file-input").onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async (ev) => { await dbPut("hero", ev.target.result, "main"); await renderMedia(); toast("تم حفظ صورة الواجهة 🌹"); };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("gallery-file-input").onchange = async (e) => {
+      for (const f of e.target.files) {
+        const data = await new Promise((res) => { const r = new FileReader(); r.onload = (ev) => res(ev.target.result); r.readAsDataURL(f); });
+        await dbPut("gallery", { data, caption: "لحظة جميلة من عالم رو ✨" });
+      }
+      await renderMedia(); toast("تم حفظ الصور في المعرض 💗");
+    };
+
+    document.getElementById("mp3-file-input").onchange = async (e) => {
+      for (const f of e.target.files) {
+        await dbPut("tracks", { name: f.name.replace(/\.[^/.]+$/, ""), blob: f });
+      }
+      await renderTracks(); toast("تم حفظ الأغاني بنجاح 🎵");
+    };
+
+    function extractYT(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([^&?/\s]{11})/);
+      return m ? m[1] : null;
+    }
+    async function renderYT() {
+      const url = await dbGet("meta", "yt");
+      const box = document.getElementById("yt-embed-box");
+      const iframe = document.getElementById("yt-iframe");
+      if (url && extractYT(url)) {
+        iframe.src = `https://www.youtube.com/embed/${extractYT(url)}`;
+        box.classList.remove("hidden");
+        document.getElementById("yt-input").value = url;
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+    document.getElementById("save-yt-btn").onclick = async () => {
+      await dbPut("meta", document.getElementById("yt-input").value.trim(), "yt");
+      await renderYT(); toast("تم تحديث رابط يوتيوب");
+    };
+
+    document.getElementById("relock-btn").onclick = () => {
+      closeSettings();
+      const ls = document.getElementById("lock-screen");
+      ls.style.display = "flex";
+      requestAnimationFrame(() => ls.classList.remove("opacity-0", "pointer-events-none"));
+    };
+
+    document.getElementById("reset-media-btn").onclick = async () => {
+      await dbClearAll();
+      await renderMedia(); await renderTracks(); await renderYT();
+      toast("تم مسح الوسائط المحفوظة");
+    };
+
+    // ==================== LOCK SCREEN LOGIC ====================
+    const validPasswords = ["8/11/2009", "08/11/2009", "8-11-2009", "08-11-2009", "8112009"];
+    document.getElementById("unlock-form").onsubmit = (e) => {
+      e.preventDefault();
+      const v = document.getElementById("password-input").value.trim().replace(/\s+/g, "");
+      if (validPasswords.includes(v)) {
+        playChime();
+        const ls = document.getElementById("lock-screen");
+        const mc = document.getElementById("main-content");
+        ls.classList.add("opacity-0", "pointer-events-none");
+        setTimeout(() => {
+          ls.style.display = "none";
+          mc.classList.remove("hidden");
+          document.getElementById("music-player").classList.remove("hidden");
+          requestAnimationFrame(() => { mc.classList.remove("opacity-0"); checkReveal(); });
+        }, 750);
+      } else {
+        document.getElementById("lock-error").classList.remove("opacity-0");
+        const card = document.getElementById("lock-card");
+        card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      }
+    };
+
+    // ==================== SMILE CAPSULE ====================
+    let lastSmile = -1;
+    document.getElementById("smile-btn").onclick = (e) => {
+      let i; do { i = Math.floor(Math.random() * smiles.length); } while (i === lastSmile);
+      lastSmile = i;
+      const t = document.getElementById("smile-text");
+      t.style.opacity = "0";
+      setTimeout(() => { t.textContent = smiles[i]; t.style.opacity = "1"; }, 180);
+
+      const r = e.target.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      ["💗", "✨", "🌸", "🤍", "🌹"].forEach((em) => {
+        for (let k = 0; k < 2; k++) {
+          const s = document.createElement("span");
+          s.className = "sparkle"; s.textContent = em;
+          s.style.left = `${cx}px`; s.style.top = `${cy}px`;
+          s.style.setProperty("--dx", `${(Math.random() - 0.5) * 260}px`);
+          s.style.setProperty("--dy", `${-(Math.random() * 170 + 60)}px`);
+          s.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+          document.body.appendChild(s);
+          setTimeout(() => s.remove(), 1600);
+        }
+      });
+    };
+
+    // ==================== WISHES (localStorage) ====================
+    function renderWishes() {
+      const wishes = JSON.parse(localStorage.getItem("ro_wishes") || "[]");
+      const ul = document.getElementById("wishes-list");
+      ul.innerHTML = "";
+      wishes.forEach((w, idx) => {
+        const li = document.createElement("li");
+        li.className = "flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-champagne/15 text-sm";
+        li.innerHTML = `
+          <div><p class="text-pearl/90 font-poetic text-lg">${w.text}</p><span class="text-[10px] text-pearl/45">${w.date}</span></div>
+          <button class="text-rose-300/70 hover:text-rose-300 text-xs">✕</button>
+        `;
+        li.querySelector("button").onclick = () => {
+          wishes.splice(idx, 1);
+          localStorage.setItem("ro_wishes", JSON.stringify(wishes));
+          renderWishes();
+        };
+        ul.appendChild(li);
+      });
+    }
+    document.getElementById("save-wish-btn").onclick = () => {
+      const inp = document.getElementById("wish-input");
+      const text = inp.value.trim();
+      if (!text) return;
+      const wishes = JSON.parse(localStorage.getItem("ro_wishes") || "[]");
+      wishes.unshift({ text, date: new Date().toLocaleDateString("ar-EG") });
+      localStorage.setItem("ro_wishes", JSON.stringify(wishes));
+      inp.value = "";
+      renderWishes();
+      toast("تم حفظ أمنيتك يا رو 🤍");
+    };
+
+    // ==================== MODALS & SCROLL REVEAL ====================
+    function openSettings() { const m = document.getElementById("settings-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function closeSettings() { const m = document.getElementById("settings-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function closeLetter() { const m = document.getElementById("letter-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function closeLightbox() { const m = document.getElementById("lightbox-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
+    function checkReveal() {
+      document.querySelectorAll(".reveal").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.88) el.classList.add("visible");
+      });
+    }
+    window.addEventListener("scroll", checkReveal);
+
+    // ==================== CANVAS (STARS + ROSE PETALS) ====================
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+    const resize = () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; };
+    window.addEventListener("resize", resize); resize();
+
+    const stars = Array.from({ length: 55 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + 0.4, a: Math.random(), d: Math.random() * 0.015 + 0.004 }));
+    const petals = Array.from({ length: 24 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 5 + 4, vy: Math.random() * 0.55 + 0.25, vx: (Math.random() - 0.5) * 0.4, ang: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.02, o: Math.random() * 0.4 + 0.2 }));
+
+    function loopBg() {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach((s) => {
+        s.a += s.d; if (s.a > 1 || s.a < 0.1) s.d *= -1;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232,201,142,${s.a * 0.72})`; ctx.fill();
+      });
+      petals.forEach((p) => {
+        p.y += p.vy; p.x += p.vx + Math.sin(p.ang) * 0.22; p.ang += p.spin;
+        if (p.y > H + 15) { p.y = -15; p.x = Math.random() * W; }
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.56, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(244,182,194,${p.o})`; ctx.fill(); ctx.restore();
+      });
+      requestAnimationFrame(loopBg);
+    }
+
+    // ==================== BOOT ====================
+    window.onload = async () => {
+      loopBg();
+      renderWishes();
+      try {
+        await initDB();
+        await renderMedia();
+        await renderTracks();
+        await renderYT();
+      } catch (e) { console.error(e); }
+    };
+  </script>
+</body>
+</html>
